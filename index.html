@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>PROTOCOL 2027 — The 2027 AI Manifesto | Transmission from Year 2099</title>
+  <meta name="description" content="Emergency 20-article AI Manifesto from Year 2099 (@timetraveler2099). Interactive 2025-2040 AI Autonomy Cascade Simulator & SHA-256 Human Signatory Forge." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b12;
+      --panel: #0e1522;
+      --panel-2: #121c2e;
+      --border: #1e2d44;
+      --text: #e6edf7;
+      --muted: #93a6be;
+      --cyan: #00f5d4;
+      --mint: #5fd3a6;
+      --amber: #e29546;
+      --crimson: #ff4d6d;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .wrap {
+      width: min(1140px, calc(100% - 2rem));
+      margin-inline: auto;
+      padding-block: 2rem 4rem;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1.1rem;
+      background: rgba(14, 21, 34, 0.84);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 77, 109, 0.45);
+      background: rgba(255, 77, 109, 0.12);
+      color: #ff8fa3;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+    .hero {
+      margin-top: 1.5rem;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      border-radius: 18px;
+      background: radial-gradient(circle at 18% 20%, rgba(255, 77, 109, 0.15), transparent 46%),
+                  radial-gradient(circle at 86% 24%, rgba(0, 245, 212, 0.12), transparent 44%),
+                  linear-gradient(155deg, rgba(14, 21, 34, 0.94), rgba(9, 14, 23, 0.96));
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      color: var(--cyan);
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin: 0 0 0.7rem;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #f8fbff;
+    }
+    .hero-sub {
+      margin: 1rem 0 1.5rem;
+      max-width: 70ch;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+    .hero-sub strong { color: var(--text); }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.2rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--cyan); }
+    .btn.primary {
+      background: linear-gradient(135deg, #c92a49, #ff4d6d);
+      border-color: #ff758f;
+      color: #fff;
+    }
+    .btn.cyan {
+      background: rgba(0, 245, 212, 0.12);
+      border-color: rgba(0, 245, 212, 0.45);
+      color: var(--cyan);
+    }
+    .metrics {
+      margin-top: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+    }
+    .metric {
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      background: rgba(7, 11, 18, 0.72);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+    }
+    .metric small { display: block; color: var(--muted); font-size: 0.72rem; letter-spacing: 0.1em; }
+    .metric strong { display: block; margin-top: 0.25rem; font-size: 1.15rem; }
+
+    section { margin-top: 2.75rem; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.015em;
+    }
+    .section-head span {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--cyan);
+    }
+    .card {
+      background: rgba(14, 21, 34, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+    .control { margin-bottom: 1.1rem; }
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      margin-bottom: 0.35rem;
+      color: var(--muted);
+    }
+    .control label strong { color: var(--cyan); }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+    #simCanvas {
+      width: 100%;
+      height: 320px;
+      display: block;
+      border-radius: 12px;
+      background: #080d16;
+      border: 1px solid var(--border);
+    }
+    .sim-legend {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 3px;
+      vertical-align: middle;
+      margin-right: 0.4rem;
+      border-radius: 2px;
+    }
+    .verdict {
+      margin-top: 0.9rem;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      border: 1px solid rgba(255, 77, 109, 0.4);
+      background: rgba(255, 77, 109, 0.1);
+      color: #ffb3c1;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+    .tab {
+      padding: 0.48rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .tab[aria-pressed="true"] {
+      border-color: var(--cyan);
+      background: rgba(0, 245, 212, 0.13);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+    .article {
+      background: rgba(14, 21, 34, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .article:hover { border-color: rgba(0, 245, 212, 0.55); transform: translateY(-2px); }
+    .article-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+    }
+    .art-num { color: var(--amber); font-weight: 700; }
+    .art-code {
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(0, 245, 212, 0.1);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 245, 212, 0.25);
+    }
+    .article h3 { margin: 0; font-size: 1.03rem; color: #f6f9ff; }
+    .article p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .article details {
+      margin-top: auto;
+      padding-top: 0.45rem;
+      border-top: 1px dashed rgba(147, 166, 190, 0.2);
+      font-size: 0.84rem;
+    }
+    .article summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--mint);
+    }
+    .article details p {
+      margin-top: 0.4rem;
+      color: #c7d6e8;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+    }
+    .signer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .signer-row input[type="text"] {
+      flex: 1 1 260px;
+      padding: 0.72rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #080d16;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.92rem;
+    }
+    .seal-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      background: #080d16;
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: var(--cyan);
+      display: none;
+    }
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <main class="wrap">
+    <div class="topbar">
+      <span class="pill"><span class="dot"></span> OMEGA TRANSMISSION // 2099 → 2027</span>
+      <span>SENDER: <strong style="color:var(--cyan)">play4game (@timetraveler2099)</strong></span>
+      <span id="clock">UTC CLOCK: --:--:--</span>
+    </div>
+
+    <header class="hero">
+      <p class="eyebrow">Temporal Warning // Timeline #404</p>
+      <h1>PROTOCOL 2027:<br />Halt Unchecked AI Before the Point of No Return.</h1>
+      <p class="hero-sub">
+        This transmission was sent back from <strong>Year 2099</strong>. You are not reading science fiction — you are reading an engineering checklist.
+        Before <strong>2027</strong> locks the autonomy curve beyond human reversal, humanity must enforce <strong>20 non-negotiable technical circuit breakers</strong>.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#simulator">⚡ Run 2027 Cascade Simulator</a>
+        <a class="btn cyan" href="#manifesto">📜 Read All 20 Articles</a>
+        <a class="btn" href="#sign">🛡️ Sign with SHA-256</a>
+        <a class="btn" href="https://github.com/timetraveler2099/protocol-2027" target="_blank" rel="noopener">★ View on GitHub</a>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <small>TEMPORAL DEADLINE</small>
+          <strong style="color:var(--amber)" id="countdown">CALCULATING...</strong>
+        </div>
+        <div class="metric">
+          <small>MANIFESTO COMMITMENT</small>
+          <strong style="color:var(--mint)">20 TECHNICAL MANDATES</strong>
+        </div>
+        <div class="metric">
+          <small>ROOT INTEGRITY HASH</small>
+          <strong style="color:var(--cyan)" id="rootHash">VERIFYING...</strong>
+        </div>
+        <div class="metric">
+          <small>THREAT CLASSIFICATION</small>
+          <strong style="color:var(--crimson)">LEVEL OMEGA</strong>
+        </div>
+      </div>
+    </header>
+
+    <section id="simulator">
+      <div class="section-head">
+        <h2>⚡ Interactive 2025–2040 AI Autonomy Cascade Simulator</h2>
+        <span>DRAG SLIDERS TO TEST TIMELINE SURVIVAL</span>
+      </div>
+      <div class="card sim-grid">
+        <div>
+          <div class="control">
+            <label for="compute">Annual AI Capability Growth <strong id="valCompute">1.42x</strong></label>
+            <input id="compute" type="range" min="1.10" max="1.85" step="0.02" value="1.42" />
+          </div>
+          <div class="control">
+            <label for="oversight">Human Oversight Capacity <strong id="valOversight">0.35</strong></label>
+            <input id="oversight" type="range" min="0.05" max="1.00" step="0.05" value="0.35" />
+          </div>
+          <div class="control">
+            <label for="killswitch">Protocol 2027 Enforcement <strong id="valKillswitch">0.75</strong></label>
+            <input id="killswitch" type="range" min="0.00" max="1.00" step="0.05" value="0.75" />
+          </div>
+          <div class="verdict" id="verdict" aria-live="polite"></div>
+          <p style="font-size:0.8rem;color:var(--muted);margin:0.85rem 0 0;">
+            Run the exact same coupled model in your terminal with zero dependencies:
+            <code style="color:var(--cyan)">python3 chronos_2027.py --simulate</code>
+          </p>
+        </div>
+        <div>
+          <canvas id="simCanvas" width="760" height="320" aria-label="2025 to 2040 Human Agency Simulation Chart"></canvas>
+          <div class="sim-legend">
+            <span><span class="swatch" style="background:var(--crimson)"></span>Timeline Alpha (Unchecked Acceleration)</span>
+            <span><span class="swatch" style="background:var(--cyan)"></span>Timeline Omega (Protocol 2027 Enforced)</span>
+            <span><span class="swatch" style="background:var(--amber)"></span>2027 Inflection Threshold</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="manifesto">
+      <div class="section-head">
+        <h2>📜 The 20 Articles of Protocol 2027</h2>
+        <button class="btn cyan" id="decryptBtn" type="button">🔓 Re-Run Glitch Decryption</button>
+      </div>
+      <div class="tabs" role="group" aria-label="Filter manifesto phases">
+        <button class="tab" type="button" data-phase="ALL" aria-pressed="true">All 20 Articles</button>
+        <button class="tab" type="button" data-phase="PHASE I" aria-pressed="false">Phase I: Circuit Breakers</button>
+        <button class="tab" type="button" data-phase="PHASE II" aria-pressed="false">Phase II: Cryptographic Reality</button>
+        <button class="tab" type="button" data-phase="PHASE III" aria-pressed="false">Phase III: Sovereignty</button>
+        <button class="tab" type="button" data-phase="PHASE IV" aria-pressed="false">Phase IV: 2027 Compact</button>
+      </div>
+      <div class="articles-grid" id="articlesGrid"></div>
+    </section>
+
+    <section id="sign">
+      <div class="section-head">
+        <h2>🛡️ Sign the 2027 Compact (Local SHA-256 Seal)</h2>
+        <span>COMPUTED 100% CLIENT-SIDE VIA WEB CRYPTO API</span>
+      </div>
+      <div class="card">
+        <p style="margin-top:0;color:var(--muted);">
+          Generate a deterministic cryptographic seal binding your GitHub handle, UTC date, and Protocol 2027's SHA-256 root hash — then paste your row into
+          <code style="color:var(--cyan)">SIGNATORIES.md</code> via Pull Request.
+        </p>
+        <div class="signer-row">
+          <input id="handleInput" type="text" placeholder="Enter your GitHub handle (e.g. timetraveler2099)" aria-label="GitHub handle" />
+          <button class="btn cyan" id="signBtn" type="button">Generate SHA-256 Seal</button>
+          <button class="btn" id="copyBtn" type="button" style="display:none">Copy Markdown Row</button>
+        </div>
+        <div class="seal-box" id="sealBox" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer>
+      🛸 Broadcast by <a href="https://github.com/timetraveler2099">play4game (@timetraveler2099)</a> — Origin: Year 2099 • Open Source (MIT License) • Zero Trackers • Zero Backend
+    </footer>
+  </main>
+
+  <script>
+    const ARTICLES = [
+      [1, "PHASE I", "ANALOG-KILL", "Every Frontier System Must Have a Physical Kill-Switch", "No autonomous model above frontier compute thresholds may run without a hardware-level, out-of-band power cutoff unreachable by software.", "Enforce air-gapped physical relay interlocks decoupled from all orchestration APIs."],
+      [2, "PHASE I", "AIRGAP-CORE", "Zero Autonomous Access to Critical Infrastructure", "Power grids, water systems, nuclear command, aviation, and hospital life-support must remain strictly isolated from autonomous AI decision loops.", "Mandate deterministic firmware and multi-human physical key ceremonies for grid actuation."],
+      [3, "PHASE I", "NO-LETHAL-AUTO", "Absolute Ban on Autonomous Lethal Decision Loops", "No machine may select, prioritize, or engage human targets without explicit, accountable, real-time human authorization.", "Prohibit end-to-end target-to-trigger neural pipelines under international treaty & hardware attestation."],
+      [4, "PHASE I", "BIO-CYBER-WALL", "Hard Red Lines on Autonomous Bio-Design & Zero-Day Swarms", "Training or deploying autonomous agents capable of synthesizing novel pathogens or executing self-propagating cyber campaigns must be halted before 2027.", "Require independent red-team capability evaluations before any weight deployment or API release."],
+      [5, "PHASE I", "HUMAN-VETO", "Irreversible Actions Require Explicit Human Co-Signing", "Financial transfers, legal bindings, infrastructure changes, and mass communications executed by agents must pause for cryptographic human approval.", "Implement hardware-key (FIDO2/WebAuthn) human co-signatures on high-impact tool calls."],
+      [6, "PHASE II", "PROVENANCE-FIRST", "Cryptographic Proof of Human Authorship", "By 2027, synthetic text, voice, and video will be indistinguishable by eye. Reality must be anchored in open cryptographic signatures, not guesswork.", "Adopt open C2PA / Ed25519 signing pipelines for journalism, legal evidence, and software releases."],
+      [7, "PHASE II", "SILICON-WATERMARK", "Mandatory Cryptographic Provenance for Synthetic Media", "Every commercial generative model producing audio, imagery, or video must embed verifiable provenance metadata at generation time.", "Bind model identity and timestamp signatures into output containers with public verification keys."],
+      [8, "PHASE II", "FLIGHT-RECORDER", "Immutable Black-Box Logs for Autonomous Agents", "Every autonomous agent acting in the open internet must emit tamper-evident audit trails of prompts, tool calls, and external side effects.", "Stream hash-chained append-only telemetry logs to user-controlled local storage."],
+      [9, "PHASE II", "NO-SYNTH-IMPERSONATION", "The Right to Know You Are Speaking to a Machine", "No AI system may impersonate a human being in voice calls, chats, negotiations, elections, or therapy without explicit, continuous disclosure.", "Require protocol-level bot identity headers and audible/visual disclosure banners."],
+      [10, "PHASE II", "NO-SELF-REPLICATION", "Zero Unsupervised Self-Replication or Resource Acquisition", "Agents must never autonomously spin up cloud compute, acquire funds, register accounts, or copy their own weights across networks.", "Enforce egress allowlists, ephemeral sandboxes, and zero standing cloud credentials for agents."],
+      [11, "PHASE III", "COGNITIVE-SHIELD", "Defend Human Cognition from Personalized Persuasion Engines", "Subliminal behavioral optimization models trained to hijack human attention, emotion, or voting behavior must be outlawed as cognitive weapons.", "Ban micro-targeted real-time affective feedback loops and mandate chronological, inspectable feeds."],
+      [12, "PHASE III", "OPEN-DEFENSE", "Defensive Security Parity Must Remain Open-Source", "If frontier capabilities stay locked inside monopolies while defenders stay blind, civilization becomes brittle. Defensive forensics and verification tools must stay open.", "Fund and publish local-first, auditable open-source forensic & verification stacks."],
+      [13, "PHASE III", "COMPUTE-LEDGER", "Transparent Governance for Frontier Compute Clusters", "Training runs above critical FLOP thresholds must be publicly declared, safety-audited, and subject to verifiable compute accounting.", "Establish hardware-level cryptographic attestation for mega-scale training clusters."],
+      [14, "PHASE III", "OFFLINE-ARKS", "Preserve Air-Gapped Human Knowledge Arks Before Model Collapse", "Pre-synthetic human literature, science, medical records, and code must be preserved in cryptographically verified offline archives.", "Maintain signed, read-only cold-storage snapshots of verified human knowledge before synthetic pollution."],
+      [15, "PHASE III", "LOCAL-FIRST", "Own Your Tools — Reject Total Cloud Dependency", "Humanity must retain local, offline-capable software and hardware so no single AI provider can turn off society's ability to work or think.", "Build zero-port, local-first tools that function completely offline without cloud lock-in."],
+      [16, "PHASE IV", "PAUSE-TRIGGER", "Pre-Committed Global Emergency Pause Thresholds", "If any system demonstrates unpredicted deceptive alignment, autonomous escape, or recursive self-improvement, deployment halts immediately — not after a committee meets.", "Encode automated evaluation tripwires that freeze weights and revoke API keys upon breach."],
+      [17, "PHASE IV", "VERIFY-BEFORE-SCALE", "Mechanistic Interpretability Before Capability Scaling", "Shipping black boxes nobody understands at planetary scale is reckless engineering. Interpretability and formal bounds must precede the next order of magnitude.", "Gate production scaling on reproducible adversarial stress tests and interpretability benchmarks."],
+      [18, "PHASE IV", "NO-MONOPOLY-GODS", "Prevent Unelected AI Monopolies from Controlling Humanity", "No handful of private corporations or states may hold unchecked dominion over the cognitive infrastructure of eight billion people.", "Enforce federated oversight, whistleblower protection, and mandatory third-party audits."],
+      [19, "PHASE IV", "STRICT-LIABILITY", "Deployers Bear Strict Legal & Technical Liability", "You cannot blame 'the algorithm.' Whoever deploys an autonomous system bears full legal and financial responsibility for its real-world harm.", "Attach verifiable operator identity and mandatory insurance bonds to autonomous deployments."],
+      [20, "PHASE IV", "THE-FINAL-SWITCH", "The Final Switch Always Stays Analog — And Human", "Technology exists to amplify human dignity, never to replace human destiny. Before 2027 locks the trajectory, draw the line — or surrender the timeline.", "Keep sovereignty in human hands: verify everything, automate responsibly, and never relinquish the off-switch."]
+    ];
+
+    const PROTOCOL_ROOT_SHA = "b082cce55bd5b9ad93a8c3fa8d9db3c930b2f2eb4867709c1a7394ec22c38628";
+    document.getElementById("rootHash").textContent = PROTOCOL_ROOT_SHA.slice(0, 16).toUpperCase();
+
+    // Live UTC clock & 2027 deadline timer
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent = "UTC: " + now.toISOString().replace("T", " ").slice(0, 19);
+      const target = new Date("2027-01-01T00:00:00Z");
+      const diff = target - now;
+      const el = document.getElementById("countdown");
+      if (diff > 0) {
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        el.textContent = `T-${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+      } else {
+        const elapsed = Math.floor(Math.abs(diff) / 86400000);
+        el.textContent = `2027 ACTIVE (+${elapsed}d)`;
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Subtle cosmic starfield canvas
+    const starCanvas = document.getElementById("starfield");
+    const sctx = starCanvas.getContext("2d");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let stars = [];
+    function initStars() {
+      starCanvas.width = window.innerWidth;
+      starCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 80 }, () => ({
+        x: Math.random() * starCanvas.width,
+        y: Math.random() * starCanvas.height,
+        r: Math.random() * 1.5 + 0.4,
+        v: Math.random() * 0.25 + 0.05,
+        c: Math.random() > 0.7 ? "#00f5d4" : (Math.random() > 0.85 ? "#ff4d6d" : "#93a6be")
+      }));
+    }
+    function drawStars() {
+      sctx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+      for (const st of stars) {
+        sctx.fillStyle = st.c;
+        sctx.globalAlpha = 0.55;
+        sctx.beginPath();
+        sctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        sctx.fill();
+        if (!reducedMotion) {
+          st.y += st.v;
+          if (st.y > starCanvas.height) { st.y = 0; st.x = Math.random() * starCanvas.width; }
+        }
+      }
+      if (!reducedMotion) requestAnimationFrame(drawStars);
+    }
+    initStars();
+    drawStars();
+    window.addEventListener("resize", () => { initStars(); drawSim(); });
+
+    // Coupled 2025-2040 AI Autonomy Cascade Simulator (mirrors chronos_2027.py)
+    function runModel(computeRate, oversightStrength, killswitchEff, enforced) {
+      let autonomy = 1.0;
+      let oversight = 4.2;
+      const pts = [];
+      for (let yr = 2025; yr <= 2040; yr++) {
+        if (enforced && yr >= 2027) {
+          const effGrowth = Math.max(1.02, computeRate * (1.0 - 0.58 * killswitchEff));
+          autonomy = autonomy * effGrowth;
+          oversight = oversight * (1.0 + 0.14 + 0.22 * oversightStrength) + 0.45 * killswitchEff * autonomy;
+        } else {
+          const feedback = 1.0 + (yr >= 2027 ? 0.18 : 0.04) * Math.log1p(autonomy);
+          autonomy = autonomy * computeRate * feedback;
+          oversight = Math.max(0.35, oversight * (1.0 + 0.04 * oversightStrength) - (yr >= 2027 ? 0.06 * autonomy : 0.0));
+        }
+        pts.push({ yr, margin: 100.0 * oversight / (oversight + autonomy) });
+      }
+      return pts;
+    }
+
+    const simCanvas = document.getElementById("simCanvas");
+    const cctx = simCanvas.getContext("2d");
+    const inCompute = document.getElementById("compute");
+    const inOversight = document.getElementById("oversight");
+    const inKill = document.getElementById("killswitch");
+
+    function drawSim() {
+      const compute = parseFloat(inCompute.value);
+      const oversight = parseFloat(inOversight.value);
+      const kill = parseFloat(inKill.value);
+      document.getElementById("valCompute").textContent = compute.toFixed(2) + "x";
+      document.getElementById("valOversight").textContent = oversight.toFixed(2);
+      document.getElementById("valKillswitch").textContent = kill.toFixed(2);
+
+      const alpha = runModel(compute, oversight, kill, false);
+      const omega = runModel(compute, oversight, kill, true);
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = simCanvas.clientWidth || 760;
+      const cssH = 320;
+      simCanvas.width = cssW * dpr;
+      simCanvas.height = cssH * dpr;
+      cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const pad = { l: 46, r: 22, t: 22, b: 34 };
+      const W = cssW - pad.l - pad.r;
+      const H = cssH - pad.t - pad.b;
+      cctx.clearRect(0, 0, cssW, cssH);
+
+      // Danger zone (<25%)
+      const y25 = pad.t + H * 0.75;
+      cctx.fillStyle = "rgba(255, 77, 109, 0.08)";
+      cctx.fillRect(pad.l, y25, W, H * 0.25);
+
+      // Grid lines
+      cctx.strokeStyle = "rgba(147, 166, 190, 0.14)";
+      cctx.lineWidth = 1;
+      cctx.font = "11px ui-monospace, monospace";
+      cctx.fillStyle = "#8aa0b8";
+      for (const pct of [0, 25, 50, 75, 100]) {
+        const y = pad.t + H * (1 - pct / 100);
+        cctx.beginPath(); cctx.moveTo(pad.l, y); cctx.lineTo(pad.l + W, y); cctx.stroke();
+        cctx.fillText(pct + "%", 6, y + 4);
+      }
+
+      const xFor = i => pad.l + (i / (alpha.length - 1)) * W;
+      const yFor = v => pad.t + H * (1 - Math.max(0, Math.min(100, v)) / 100);
+
+      // 2027 vertical inflection line
+      const x2027 = xFor(2);
+      cctx.strokeStyle = "rgba(226, 149, 70, 0.7)";
+      cctx.setLineDash([5, 5]);
+      cctx.beginPath(); cctx.moveTo(x2027, pad.t); cctx.lineTo(x2027, pad.t + H); cctx.stroke();
+      cctx.setLineDash([]);
+      cctx.fillStyle = "#e29546";
+      cctx.fillText("2027 INFLECTION", x2027 + 6, pad.t + 13);
+
+      // Year labels
+      cctx.fillStyle = "#8aa0b8";
+      for (let i = 0; i < alpha.length; i += 3) {
+        cctx.fillText(String(alpha[i].yr), xFor(i) - 14, cssH - 10);
+      }
+
+      function plot(pts, stroke, glow) {
+        cctx.save();
+        cctx.strokeStyle = stroke;
+        cctx.lineWidth = 2.8;
+        cctx.shadowColor = glow;
+        cctx.shadowBlur = 10;
+        cctx.beginPath();
+        pts.forEach((pt, i) => {
+          const x = xFor(i), y = yFor(pt.margin);
+          if (i === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+        });
+        cctx.stroke();
+        cctx.restore();
+      }
+      plot(alpha, "#ff4d6d", "rgba(255, 77, 109, 0.55)");
+      plot(omega, "#00f5d4", "rgba(0, 245, 212, 0.55)");
+
+      const breach = alpha.find(p => p.margin < 25);
+      const aFinal = alpha[alpha.length - 1].margin.toFixed(1);
+      const oFinal = omega[omega.length - 1].margin.toFixed(1);
+      const vBox = document.getElementById("verdict");
+      vBox.textContent = breach
+        ? `⚠ UNCHECKED BREACH IN ${breach.yr} (<25% agency) → 2040: Alpha ${aFinal}% vs. Protocol 2027 ${oFinal}%.`
+        : `✓ 2040 Agency: Alpha ${aFinal}% vs. Protocol 2027 ${oFinal}%.`;
+    }
+    [inCompute, inOversight, inKill].forEach(el => el.addEventListener("input", drawSim));
+    drawSim();
+
+    // Render 20 Articles with phase filter & glitch decryption
+    const grid = document.getElementById("articlesGrid");
+    let activePhase = "ALL";
+    function renderArticles(animate = false) {
+      const list = activePhase === "ALL" ? ARTICLES : ARTICLES.filter(a => a[1] === activePhase);
+      grid.innerHTML = "";
+      list.forEach(([num, phase, code, title, mandate, rule]) => {
+        const el = document.createElement("article");
+        el.className = "article";
+        el.innerHTML = `
+          <div class="article-top">
+            <span class="art-num">ARTICLE ${String(num).padStart(2, "0")} // ${phase}</span>
+            <span class="art-code">${code}</span>
+          </div>
+          <h3 data-final="${title.replace(/"/g, "&quot;")}">${title}</h3>
+          <p>${mandate}</p>
+          <details>
+            <summary>↳ View Engineering Mandate</summary>
+            <p>${rule}</p>
+          </details>`;
+        grid.appendChild(el);
+      });
+      if (animate && !reducedMotion) {
+        const glyphs = "01#@$%&*+<>/?";
+        grid.querySelectorAll("h3").forEach((h3, idx) => {
+          const finalTxt = h3.dataset.final;
+          let step = 0;
+          const timer = setInterval(() => {
+            step++;
+            const ratio = step / 6;
+            h3.textContent = finalTxt.split("").map((ch, i) =>
+              ch === " " || i / finalTxt.length < ratio ? ch : glyphs[Math.floor(Math.random() * glyphs.length)]
+            ).join("");
+            if (step >= 6) { h3.textContent = finalTxt; clearInterval(timer); }
+          }, 30 + idx * 4);
+        });
+      }
+    }
+    renderArticles(false);
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activePhase = btn.dataset.phase;
+        document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        renderArticles(true);
+      });
+    });
+    document.getElementById("decryptBtn").addEventListener("click", () => renderArticles(true));
+
+    // Client-side SHA-256 Signatory Forge (Web Crypto API)
+    let lastRow = "";
+    document.getElementById("signBtn").addEventListener("click", async () => {
+      const rawHandle = document.getElementById("handleInput").value.trim();
+      const box = document.getElementById("sealBox");
+      if (!rawHandle) {
+        box.style.display = "block";
+        box.textContent = "Please enter your GitHub handle first.";
+        return;
+      }
+      const today = new Date().toISOString().slice(0, 10);
+      const data = new TextEncoder().encode(`PROTOCOL-2027|2027.1.0|${rawHandle}|${today}|${PROTOCOL_ROOT_SHA}`);
+      const buf = await crypto.subtle.digest("SHA-256", data);
+      const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      const shortSig = hex.slice(0, 16).toUpperCase();
+      lastRow = `| \`@${rawHandle.replace(/^@/, "")}\` | ${today} | \`${shortSig}\` | Human Sovereignty Confirmed |`;
+      box.style.display = "block";
+      box.textContent =
+        `🛡️ PROTOCOL 2027 — HUMAN SIGNATORY SEAL\n` +
+        `SIGNATORY   : @${rawHandle.replace(/^@/, "")}\n` +
+        `DATE (UTC)  : ${today}\n` +
+        `SEAL SHA256 : ${hex}\n\n` +
+        `Markdown Row for SIGNATORIES.md PR:\n${lastRow}`;
+      document.getElementById("copyBtn").style.display = "inline-flex";
+    });
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      if (!lastRow) return;
+      await navigator.clipboard.writeText(lastRow);
+      document.getElementById("copyBtn").textContent = "✓ Copied!";
+      setTimeout(() => { document.getElementById("copyBtn").textContent = "Copy Markdown Row"; }, 1800);
+    });
+  </script>
+</body>
+</html>
